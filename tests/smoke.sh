@@ -27,6 +27,10 @@ BBR_TEST_SCRIPT="$ROOT/bbr-tune.sh" bash "$ROOT/tests/bbr-enhancements.sh"
 (
     print_header() { :; }; bbr_print_status() { :; }; safe_clear() { :; }
     bbr_conntrack_menu() { echo CONNTRACK_MENU; }
+    bbr_diagnose() { echo DIAGNOSTIC; }
+    bbr_tcp_status() { :; }
+    OUTPUT=$(bbr_standalone_menu <<< $'8\n0\n11\n5\n0\n0\n0')
+    [[ "$OUTPUT" = *DIAGNOSTIC* && "$OUTPUT" = *'记录调优前 60 秒'* && "$OUTPUT" = *'开启空闲后慢启动'* ]] || exit 1
     ui_pause() { :; }
     OUTPUT=$(printf '12\n0\n' | bbr_standalone_menu 2>&1)
     [[ "$OUTPUT" = *'conntrack 调优'* && "$OUTPUT" = *CONNTRACK_MENU* ]] || { echo "Standalone menu does not offer conntrack tuning" >&2; exit 1; }
